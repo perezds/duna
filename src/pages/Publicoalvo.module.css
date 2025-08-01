@@ -1,0 +1,74 @@
+.container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fffbea, #ffc257);
+  padding: 2.5rem 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  max-width: 900px;
+  background: white;
+  border-radius: 1.5rem;
+  box-shadow: 0 12px 35px rgba(246, 137, 0, 0.3);
+  padding: 2.5rem;
+  font-family: 'Georgia', serif;
+  color: #4a3b0e;
+}
+
+.title {
+  font-size: 2.5rem;
+  text-align: center;
+  font-weight: 800;
+  color: #e87b00;
+  margin-bottom: 2rem;
+}
+
+.paragraph {
+  margin-bottom: 1.25rem;
+  font-size: 1.125rem;
+  line-height: 1.75;
+}
+
+.blockquote {
+  margin-top: 2rem;
+  border-left: 4px solid #f68a00;
+  padding-left: 1rem;
+  font-style: italic;
+  color: #6a5d19;
+  font-size: 1.125rem;
+  text-align: center;
+}
+.nav {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 1.25rem 0;
+  border-bottom: 2px solid #b58900;
+  background: linear-gradient(90deg, #e9c89b 0%, #faeedb 100%);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.navList {
+  display: flex;
+  gap: 2rem;
+  font-weight: 700;
+  font-size: 1.125rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.navLink {
+  color: #513c20;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.navLink:hover {
+  color: #b3772b;
+  text-decoration: underline;
+}
