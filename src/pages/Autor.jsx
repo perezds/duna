@@ -2,12 +2,11 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import styles from './Autor.module.css';
 import frankImage from '../images/frankhebert.webp';
-
-// Importando as capas corretamente
 import conto1 from '../images/conto1.jfif';
 import conto2 from '../images/conto2.jpg';
 import conto3 from '../images/conto3.jpg';
 import conto4 from '../images/conto4.jfif';
+import Navbar from '../components/Navbar'; 
 
 const livros = [
   {
@@ -44,6 +43,7 @@ export default function Autor() {
 
   return (
     <div className={styles.container}>
+      <Navbar />
       <motion.header
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}

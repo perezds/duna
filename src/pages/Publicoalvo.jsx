@@ -1,29 +1,49 @@
-import React from 'react';
-import styles from './PublicoAlvo.module.css';
+import React, { useState } from 'react';
+import styles from './Publicoalvo.module.css';
 import { Link } from 'react-router-dom';
-
+import Navbar from '../components/Navbar';
 
 export default function PublicoAlvo() {
+  const [quizStep, setQuizStep] = useState(0);
+  const [score, setScore] = useState(0);
+  const [showResult, setShowResult] = useState(false);
+
+  const questions = [
+    {
+      question: 'Você curte histórias complexas e cheias de intrigas políticas?',
+      options: ['Sim, adoro!', 'Mais ou menos', 'Prefiro ação simples'],
+      scores: [2, 1, 0],
+    },
+    {
+      question: 'Você gosta de universos com ecossistemas próprios e muitos detalhes?',
+      options: ['Sim, isso me fascina', 'Se for bem explicado, sim', 'Gosto de algo mais direto'],
+      scores: [2, 1, 0],
+    },
+    {
+      question: 'Você já gostou de obras como Star Wars ou The Witcher?',
+      options: ['Sim, muito!', 'Já vi algo, gostei', 'Não é meu estilo'],
+      scores: [2, 1, 0],
+    },
+  ];
+
+  const handleOptionClick = (scoreToAdd) => {
+    setScore(score + scoreToAdd);
+    if (quizStep + 1 < questions.length) {
+      setQuizStep(quizStep + 1);
+    } else {
+      setShowResult(true);
+    }
+  };
+
+  const getResultText = () => {
+    if (score >= 5) return 'Você vai amar Duna! 🐛✨';
+    if (score >= 3) return 'Você pode gostar sim, vale tentar! 🔍';
+    return 'Talvez Duna não seja seu tipo, mas quem sabe você se surpreende? 🤔';
+  };
+
   return (
     <div className={styles.container}>
-              {/* Navegação */}
-      <nav className={styles.nav}>
-        <ul className={styles.navList}>
-          <li>
-            <Link className={styles.navLink} to="/">SAGA</Link>
-          </li>
-          <li>
-            <Link className={styles.navLink} to="/autor">AUTOR</Link>
-          </li>
-          <li>
-            <Link className={styles.navLink} to="/publico-alvo">PÚBLICO ALVO</Link>
-          </li>
-          <li>
-            <Link className={styles.navLink} to="/leo">LEO</Link>
-          </li>
-        </ul>
-      </nav>
-
+      <Navbar />
       <div className={styles.card}>
         <h1 className={styles.title}>Para quem é <em>Duna</em>?</h1>
         <p className={styles.paragraph}>
@@ -41,6 +61,38 @@ export default function PublicoAlvo() {
         <blockquote className={styles.blockquote}>
           "Ler Duna é como atravessar o deserto: exige atenção, coragem e sede por sabedoria."
         </blockquote>
+
+        {/* Quiz Interativo */}
+        <section className={styles.quiz}>
+          <h2 className={styles.quizTitle}>Será que Duna é pra você?</h2>
+          {!showResult ? (
+            <div className={styles.quizCard}>
+              <p className={styles.quizQuestion}>{questions[quizStep].question}</p>
+              <div className={styles.quizOptions}>
+                {questions[quizStep].options.map((opt, idx) => (
+                  <button
+                    key={idx}
+                    className={styles.quizButton}
+                    onClick={() => handleOptionClick(questions[quizStep].scores[idx])}
+                  >
+                    {opt}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <div className={styles.quizResult}>
+              <p>{getResultText()}</p>
+              <button className={styles.resetButton} onClick={() => {
+                setQuizStep(0);
+                setScore(0);
+                setShowResult(false);
+              }}>
+                Refazer Quiz
+              </button>
+            </div>
+          )}
+        </section>
       </div>
     </div>
   );

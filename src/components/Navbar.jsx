@@ -9,7 +9,7 @@ export default function Navbar() {
     <aside className={styles.sidebar}>
       <div className={styles.logo}>D</div>
       <nav className={styles.nav}>
-        <NavLink to="/autor" className={({ isActive }) => `${styles.link} ${isActive ? styles.active : ''}`}>
+        <NavLink to="/leo" className={({ isActive }) => `${styles.link} ${isActive ? styles.active : ''}`}>
           <FaUser className={styles.icon} />
           <span>Pessoa</span>
         </NavLink>

@@ -2,29 +2,13 @@ import React from 'react';
 import styles from './Leo.module.css';
 import { Link } from 'react-router-dom';
 import leo from '../images/leo.jfif'; 
+import Navbar from '../components/Navbar'; 
 
 
 export default function Leo() {
   return (
     <div className={styles.container}>
-              {/* Navegação */}
-      <nav className={styles.nav}>
-        <ul className={styles.navList}>
-          <li>
-            <Link className={styles.navLink} to="/">SAGA</Link>
-          </li>
-          <li>
-            <Link className={styles.navLink} to="/autor">AUTOR</Link>
-          </li>
-          <li>
-            <Link className={styles.navLink} to="/publico-alvo">PÚBLICO ALVO</Link>
-          </li>
-          <li>
-            <Link className={styles.navLink} to="/leo">LEO</Link>
-          </li>
-        </ul>
-      </nav>
-
+      <Navbar />
       <div className={styles.card}>
         <img
           src={leo}

@@ -1,0 +1,168 @@
+/* ===== Variáveis de Cores ===== */
+:root {
+  --bege-claro: #fdfaf5;
+  --bege: #f3e9dd;
+  --azul-suave: #3b63a2;
+  --azul-escuro: #1e3a5f;
+  --dourado: #c49a6c;
+  --cinza-texto: #333;
+  --sombra-card: rgba(0, 0, 0, 0.08);
+}
+
+/* ===== Container do Carrossel ===== */
+.carrossel-container {
+  background: var(--bege-claro);
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+
+/* ===== Título ===== */
+.carrossel-container h2 {
+  font-size: 2rem;
+  color: var(--azul-suave);
+  margin-bottom: 2rem;
+}
+
+/* ===== Grid dos Livros ===== */
+.livros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: center;
+}
+
+/* ===== Card de Livro ===== */
+.livro {
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 4px 20px var(--sombra-card);
+  padding: 1rem;
+  width: 160px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.livro:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+.livro img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.6rem;
+}
+
+.livro p {
+  margin-top: 0.75rem;
+  font-size: 0.95rem;
+  color: var(--cinza-texto);
+  font-weight: 600;
+}
+
+/* ===== Modal ===== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(30, 30, 30, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 1rem;
+  padding: 2rem;
+  max-width: 600px;
+  width: 90%;
+  box-shadow: 0 8px 35px rgba(0, 0, 0, 0.2);
+  position: relative;
+  text-align: left;
+  overflow-y: auto;
+  max-height: 90vh;
+}
+
+.modal-content h3 {
+  color: var(--azul-suave);
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.modal-content img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+  margin-bottom: 1.2rem;
+}
+
+.modal-content p {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--cinza-texto);
+  margin-bottom: 1rem;
+}
+
+/* ===== Botão de Fechar ===== */
+.modal-content button {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: var(--azul-suave);
+  border: none;
+  color: white;
+  padding: 0.4rem 0.8rem;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.modal-content button:hover {
+  background: var(--azul-escuro);
+}
+
+/* ===== Quiz dentro do Modal ===== */
+.quiz {
+  margin-top: 1.5rem;
+}
+
+.quiz h4 {
+  font-size: 1.2rem;
+  color: var(--azul-suave);
+  margin-bottom: 0.8rem;
+}
+
+.quiz ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.quiz li {
+  background: var(--bege);
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.quiz li:hover {
+  background: var(--dourado);
+  color: white;
+}
+
+/* ===== Responsividade ===== */
+@media (max-width: 600px) {
+  .livro {
+    width: 140px;
+  }
+
+  .modal-content {
+    padding: 1.5rem;
+  }
+}

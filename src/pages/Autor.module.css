@@ -1,176 +1,225 @@
-/* ===== Variáveis de Cor ===== */
+/* ===== Variáveis de Cor Elegantes e Simples ===== */
 :root {
-  --roxo-escuro: #210F37;
-  --roxo: #4F1C51;
-  --marrom: #A55B4B;
-  --dourado: #DCA06D;
-  --branco: #f9f6f2;
+  --fundo-bege: #f7f3ea;
+  --azul-suave: #3b63a2;
+  --preto: #1a1a1a;
+  --cinza-borda: #e7e3da;
 }
 
 /* ===== Container Principal ===== */
 .container {
-  width: 100vw;
+  margin-left: 90px; /* espaço para a sidebar fixa */
+  padding-left: 20px; /* espaço interno confortável */
+  width: calc(100vw - 90px); /* opcional para evitar overflow horizontal */
   min-height: 100vh;
-  padding: 2rem;
-  background: linear-gradient(to bottom right, var(--roxo-escuro), var(--roxo));
-  font-family: 'Segoe UI', sans-serif;
-  color: var(--branco);
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
+  background: var(--fundo-bege);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--preto);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   overflow-x: hidden;
 }
 
 /* ===== Header ===== */
 .header {
   display: flex;
-  flex-direction: column;
+  flex-direction: row; /* Alterado para linha */
   gap: 2rem;
-  align-items: center;
-  margin-bottom: 2.5rem;
-  text-align: center;
+  align-items: center; /* Alinha imagem e texto verticalmente */
+  margin-bottom: 3rem;
+  text-align: left;
+  max-width: 720px;
+  width: 100%;
+}
+
+.frankImg {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: 0 4px 10px #d8d2be;
+  border: 3px solid var(--cinza-borda);
+  background: #fffefb;
+  flex-shrink: 0; /* Mantém o tamanho da imagem */
+}
+
+.header > div {
+  flex: 1; /* Texto ocupa o restante da linha */
 }
 
 .header h1 {
   font-size: 3rem;
-  color: var(--dourado);
+  color: var(--azul-suave);
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 0.5rem;
 }
 
 .header p {
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   max-width: 700px;
-  line-height: 1.7;
+  line-height: 1.75;
+  color: var(--preto);
+  opacity: 0.9;
+  margin-bottom: 0.6rem;
 }
 
 .header blockquote {
   margin-top: 1rem;
   font-style: italic;
-  color: var(--marrom);
+  color: var(--azul-suave);
   font-size: 1.1rem;
-}
-
-.frankImg {
-  width: 240px;
-  height: 240px;
-  object-fit: cover;
-  border-radius: 50%;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+  border-left: 4px solid var(--azul-suave);
+  padding-left: 1.1rem;
+  background: #f1efe8;
+  border-radius: 0.35rem;
+  max-width: 700px;
 }
 
 /* ===== Biografia ===== */
 .bio {
   margin-bottom: 3rem;
-  font-size: 1.125rem;
-  line-height: 1.8;
-  color: #f3e8de;
-  padding: 0 1rem;
+  font-size: 1.1rem;
+  line-height: 1.75;
+  color: var(--preto);
+  background: #faf7f2;
+  border-radius: 0.8rem;
+  box-shadow: 0 2px 8px #eee9db;
+  padding: 1.6rem 1.8rem;
+  max-width: 720px;
+  width: 100%;
 }
 
 .bio p + p {
-  margin-top: 1rem;
+  margin-top: 1.3rem;
 }
 
 /* ===== Cards dos Livros ===== */
 .livros {
-  text-align: center;
+  text-align: left;
   padding: 0 1rem;
+  width: 100%;
+  max-width: 900px;
+  margin-bottom: 4rem;
 }
 
 .livros h2 {
-  font-size: 2rem;
+  font-size: 2.1rem;
   margin-bottom: 2rem;
-  color: var(--dourado);
+  color: var(--azul-suave);
+  font-weight: 600;
+  letter-spacing: 1px;
 }
 
 .cardGrid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 2rem;
-  padding: 1rem;
+  gap: 1.8rem;
+  padding: 0.6rem 0;
 }
 
 .card {
-  background-color: var(--roxo);
-  border-radius: 1rem;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
-  padding: 1rem;
+  background-color: #faf7f2;
+  border-radius: 0.8rem;
+  box-shadow: 0 3px 12px #ede9df;
+  padding: 1.2rem 1rem;
   cursor: pointer;
-  transition: transform 0.3s ease;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
   text-align: center;
+  border: 1px solid var(--cinza-borda);
 }
 
 .card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 12px 28px #d8d2be;
 }
 
 .cardImg {
   width: 100%;
-  height: 300px;
+  height: 220px;
   border-radius: 0.75rem;
   object-fit: cover;
-  margin-bottom: 1rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  margin-bottom: 0.9rem;
+  box-shadow: 0 2px 8px #ece7da;
+  background: #fff;
+  transition: transform 0.3s ease;
+}
+
+.cardImg:hover {
+  transform: scale(1.04);
 }
 
 .card h3 {
-  font-size: 1.2rem;
-  color: var(--dourado);
+  font-size: 1.12rem;
+  color: var(--azul-suave);
+  font-weight: 600;
 }
 
 /* ===== Modal ===== */
 .modalBackdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.75);
+  background: rgba(48, 60, 80, 0.18);
+  backdrop-filter: blur(4px);
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 100;
-  backdrop-filter: blur(4px);
+  z-index: 101;
 }
 
 .modal {
-  background: var(--roxo-escuro);
-  border-radius: 1rem;
-  padding: 2rem;
-  max-width: 600px;
-  width: 90%;
-  color: var(--branco);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+  background: var(--fundo-bege);
+  border-radius: 1.25rem;
+  padding: 2.2rem 1.8rem;
+  max-width: 540px;
+  width: 92%;
+  color: var(--preto);
+  box-shadow: 0 8px 30px #e7dfcf;
   text-align: center;
   position: relative;
 }
 
 .modal h2 {
-  color: var(--dourado);
+  color: var(--azul-suave);
   margin-top: 1rem;
-  font-size: 1.8rem;
+  font-size: 1.7rem;
+  font-weight: 700;
 }
 
 .modal p {
-  margin-top: 1rem;
+  margin-top: 1.2rem;
   font-size: 1.1rem;
   line-height: 1.6;
-  color: #f0eae0;
+  color: #3f3733;
 }
 
 .modalImg {
   width: 100%;
-  height: 350px;
+  height: 200px;
   object-fit: cover;
   border-radius: 0.75rem;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 3px 12px #ece7da;
+  background: #fff;
 }
 
 .modal button {
   margin-top: 2rem;
-  padding: 0.75rem 1.5rem;
-  background-color: var(--dourado);
-  color: var(--roxo-escuro);
+  padding: 0.85rem 1.5rem;
+  background-color: var(--azul-suave);
+  color: #fff;
   border: none;
-  border-radius: 0.5rem;
-  font-weight: bold;
+  border-radius: 0.55rem;
+  font-weight: 600;
+  font-size: 1.05rem;
   cursor: pointer;
-  transition: background 0.3s ease;
+  box-shadow: 0 3px 7px #c7d4ed;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .modal button:hover {
-  background-color: #e8b25a;
+  background-color: #314b6e;
+  box-shadow: 0 5px 12px #a1afd6;
 }

@@ -1,6 +1,7 @@
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Carousel } from 'react-responsive-carousel';
-import 'react-responsive-carousel/lib/styles/carousel.min.css';
+import styles from './Home.module.css';
+import Navbar from '../components/Navbar';
 
 import duna1 from '../images/duna1.jpg';
 import duna2 from '../images/duna2.jpg';
@@ -9,8 +10,11 @@ import duna4 from '../images/duna4.jpg';
 import duna5 from '../images/duna5.jpg';
 import duna6 from '../images/duna6.jpg';
 
-import styles from './Home.module.css';
-import Navbar from '../components/Navbar'; // <- Importação da barra lateral
+import paul from '../images/paul.webp';
+import jessica from '../images/jessica.jpg';
+import leto from '../images/leto.webp';
+import chani from '../images/chani.jfif';
+// Você pode adicionar mais imagens como: duncan, gurney, stilgar, etc.
 
 export default function Home() {
   const livros = [
@@ -22,39 +26,89 @@ export default function Home() {
     { title: 'As Herdeiras de Duna (Livro 6)', desc: 'As Bene Gesserit enfrentam uma nova ameaça mortal...', img: duna6 },
   ];
 
+  const personagens = [
+    { nome: 'Paul Atreides', imagem: paul },
+    { nome: 'Lady Jessica', imagem: jessica },
+    { nome: 'Duque Leto', imagem: leto },
+    { nome: 'Chani', imagem: chani },
+    // Adicione mais personagens com imagem
+  ];
+
+  const perguntas = [
+    'Você gosta de personagens estratégicos e visionários?',
+    'Você se interessa por temas como política, ecologia e religião?',
+    'Você curte histórias longas e cheias de detalhes?',
+    'Você aprecia personagens femininas fortes e enigmáticas?',
+  ];
+
+  const respostas = [
+    'Você provavelmente vai amar Duna!',
+    'Você tem boas chances de curtir Duna.',
+    'Talvez precise de paciência... mas pode valer a pena.',
+    'Hmm... talvez não seja sua praia, mas tente mesmo assim!',
+  ];
+
+  const [selectedLivro, setSelectedLivro] = useState(null);
+  const [respostaQuiz, setRespostaQuiz] = useState('');
+  const [respostasUsuario, setRespostasUsuario] = useState(Array(perguntas.length).fill(null));
+
+  const handleResposta = (index, valor) => {
+    const novasRespostas = [...respostasUsuario];
+    novasRespostas[index] = valor;
+    setRespostasUsuario(novasRespostas);
+  };
+
+  const calcularResultado = () => {
+    const soma = respostasUsuario.reduce((acc, val) => acc + (val || 0), 0);
+    const media = soma / perguntas.length;
+
+    if (media >= 2.5) setRespostaQuiz(respostas[0]);
+    else if (media >= 1.8) setRespostaQuiz(respostas[1]);
+    else if (media >= 1) setRespostaQuiz(respostas[2]);
+    else setRespostaQuiz(respostas[3]);
+  };
+
   return (
     <div style={{ display: 'flex' }}>
       <Navbar />
       <div className={styles.container} style={{ marginLeft: '80px', width: '100%' }}>
-        {/* Hero section */}
         <section className={styles.hero}>
-          <div className={styles.overlay}>
-            <div className={styles.heroContent}>
-              <h1 className={styles.heroTitle}>Bem-vindo ao Universo de Duna</h1>
-              <p className={styles.heroSubtitle}>
-                "Um mundo se constrói com ideias, poder... e especiarias."
-              </p>
-              <Link to="/autor" className={styles.heroButton}>Descubra mais</Link>
-            </div>
+          <div className={styles.heroContent}>
+            <h1 className={styles.heroTitle}>Bem-vindo ao Universo de Duna</h1>
+            <p className={styles.heroSubtitle}>
+              "Um mundo se constrói com ideias, poder... e especiarias."
+            </p>
+            <Link to="/autor" className={styles.heroButton}>Descubra mais</Link>
           </div>
         </section>
 
-        {/* Carrossel */}
         <section className={styles.carouselSection}>
-          <Carousel showThumbs={false} infiniteLoop autoPlay interval={6000} showStatus={false}>
-            {livros.map((livro, i) => (
-              <div key={i} className={styles.carouselItem}>
-                <img src={livro.img} alt={livro.title} className={styles.bookImage} />
-                <div className={styles.textContent}>
-                  <h2 className={styles.bookTitle}>{livro.title}</h2>
-                  <p className={styles.bookDesc}>{livro.desc}</p>
-                </div>
+          <h2 className={styles.sectionTitle}>Explore os Livros</h2>
+          <div className={styles.bookCarousel}>
+            {livros.map((livro, index) => (
+              <div
+                key={index}
+                className={styles.bookCard}
+                onClick={() => setSelectedLivro(livro)}
+              >
+                <img src={livro.img} alt={livro.title} className={styles.bookThumb} />
+                <p className={styles.bookTitle}>{livro.title}</p>
               </div>
             ))}
-          </Carousel>
+          </div>
         </section>
 
-        {/* Por que ler */}
+        {selectedLivro && (
+          <div className={styles.overlay} onClick={() => setSelectedLivro(null)}>
+            <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
+              <button className={styles.closeButton} onClick={() => setSelectedLivro(null)}>×</button>
+              <img src={selectedLivro.img} alt={selectedLivro.title} className={styles.modalImage} />
+              <h3 className={styles.modalTitle}>{selectedLivro.title}</h3>
+              <p className={styles.modalDesc}>{selectedLivro.desc}</p>
+            </div>
+          </div>
+        )}
+
         <section className={styles.whyRead}>
           <h2 className={styles.whyReadTitle}>Por que ler Duna?</h2>
           <p className={styles.whyReadText}>
@@ -63,7 +117,42 @@ export default function Home() {
           </p>
         </section>
 
-        {/* Footer */}
+        {/* Quiz Interativo */}
+        <section className={styles.quizSection}>
+          <h2>Descubra se Duna é para você</h2>
+          <p>Responda às perguntas abaixo com sinceridade:</p>
+
+          <div className={styles.quizContainer}>
+            {perguntas.map((pergunta, index) => (
+              <div key={index} className={styles.quizPergunta}>
+                <p>{pergunta}</p>
+                <div className={styles.radioGroup}>
+                  <label>
+                    <input type="radio" name={`p${index}`} onChange={() => handleResposta(index, 3)} /> Sim!
+                  </label>
+                  <label>
+                    <input type="radio" name={`p${index}`} onChange={() => handleResposta(index, 2)} /> Mais ou menos
+                  </label>
+                  <label>
+                    <input type="radio" name={`p${index}`} onChange={() => handleResposta(index, 1)} /> Não muito
+                  </label>
+                  <label>
+                    <input type="radio" name={`p${index}`} onChange={() => handleResposta(index, 0)} /> Nada a ver
+                  </label>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <button className={styles.heroButton} onClick={calcularResultado}>Ver Resultado</button>
+          {respostaQuiz && (
+            <div className={styles.quizResultado}>
+              <h3>Resultado:</h3>
+              <p>{respostaQuiz}</p>
+            </div>
+          )}
+        </section>
+
         <footer className={styles.footer}>
           <p>
             &copy; 2025 | Inspirado por Frank Herbert | <Link to="/leo">Leo</Link> |{' '}
