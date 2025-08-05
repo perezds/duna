@@ -11,27 +11,27 @@ import Navbar from '../components/Navbar';
 const livros = [
   {
     id: 1,
-    titulo: "Duna",
+    titulo: "The road to dune",
     capa: conto1,
-    resumo: "Publicado em 1965, Duna é a obra-prima de Frank Herbert. No planeta desértico Arrakis, Paul Atreides emerge como o Kwisatz Haderach em meio a conspirações, política, ecologia e religião. Uma epopeia complexa e fascinante.",
+    resumo: "The Road to Dune é uma coleção de obras de ficção científica e material relacionado dos escritores americanos Frank Herbert, Brian Herbert e Kevin J. Anderson. Um livro companheiro para os romances Dune, o livro foi lançado em setembro de 2005.",
   },
   {
     id: 2,
-    titulo: "O Messias de Duna",
+    titulo: "A matter of traces",
     capa: conto2,
-    resumo: "Sequência direta de Duna, mostra Paul como Imperador, enfrentando dilemas morais e proféticos. A crítica ao messianismo e às consequências do poder absoluto tornam esse livro filosófico e intenso.",
+    resumo: "'A Matter of Traces' é um conto de ficção científica do escritor americano Frank Herbert, apareceu pela primeira vez na revista Fantastic Universe em novembro de 1958 e mais tarde na coleção de contos de Herbert de 1985 Eye. ",
   },
   {
     id: 3,
-    titulo: "Os Filhos de Duna",
+    titulo: "Medea: Harlan's World",
     capa: conto3,
-    resumo: "Os gêmeos Leto II e Ghanima, filhos de Paul, são o foco desta trama política e profética. A mutação física e filosófica de Leto II define o rumo da saga para os próximos milênios.",
+    resumo: "Medea: Harlan's World é uma coletânea de contos de ficção científica de 1985, de diferentes autores, [ 1 ] todos ambientados na mesma lua fictícia. Foi um experimento de construção colaborativa de mundos de ficção científica, com contribuições de Hal Clement , Frank Herbert e outros.",
   },
   {
     id: 4,
-    titulo: "O Imperador-Deus de Duna",
+    titulo: "The Tactful Saboteur",
     capa: conto4,
-    resumo: "Milhares de anos se passaram e Leto II se tornou uma entidade híbrida homem-verme. Com poderes divinos, ele impõe um regime tirânico para garantir a sobrevivência da humanidade.",
+    resumo: "'The Tactful Saboteur'é uma novela de ficção científica do escritor americano Frank Herbert, que apareceu pela primeira vez na revista Galaxy Science Fiction em outubro de 1964. É a segunda história do universo ConSentiency de Herbert, sendo a primeira 'A Matter of Traces.'",
   },
 ];
 

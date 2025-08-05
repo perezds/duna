@@ -18,10 +18,12 @@ export default function Leo() {
         <div className={styles.textContainer}>
           <h1 className={styles.name}>Leonardo Albergoni Viana</h1>
           <p className={styles.paragraph}>
-            Systems Development Technician (ETEC 2023, SENAI 2025) e atual Padishah Empreiteiro na Bosch de Arrakis. 🚀
+            Apprentice Developer at ETS (Engineering Technical School) within Bosch Campinas 
+           Systems Development Technician | Etec - Escola Técnica Estadual de Hortolândia | 2023
+            Systems Development Technician | SENAI - Escola e Faculdade de Tecnologia Senai Roberto Mange | 2025
           </p>
           <p className={styles.paragraph}>
-            Apaixonado por tecnologia, café forte e código limpo. No planeta Duna, ele seria o arquiteto de software responsável por otimizar os sistemas de irrigação da Fremen S.A. 👨‍💻🌵
+            Ele é um profissional de tecnologia apaixonado por inovação e desenvolvimento de software, com formação técnica e experiência em diversas tecnologias. Ele tem a capacidade de criar soluções eficientes, trabalhar de forma colaborativa e se adaptar a novos desafios em ambientes dinâmicos. Ele busca continuamente aprimorar seus conhecimentos e se manter atualizado com as tendências do setor. Além de desenvolvimento, ele se interessa por arquitetura de software e melhores práticas de programação.
           </p>
           <p className={styles.italicQuote}>
             “Quem controla o código, controla o universo.” – Leo, provavelmente citando Duna enquanto debugava.
