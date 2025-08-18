@@ -8,73 +8,38 @@
 /* ===== Container Principal ===== */
 .container {
   margin-left: 90px;
-  padding-left: 20px;
+  padding: 2.5rem 2rem;
   width: calc(100vw - 90px);
   min-height: 100vh;
-  padding-top: 2.5rem;
-  padding-bottom: 2.5rem;
   background: var(--fundo-bege);
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   color: var(--preto);
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center; /* Centraliza tudo melhor */
   overflow-x: hidden;
-}
-
-/* ===== Navegação ===== */
-.nav {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  padding: 1rem 0;
-  border-bottom: 2px solid var(--cinza-borda);
-  background: linear-gradient(90deg, #f0ece3, #fbf8f1);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
-
-.navList {
-  display: flex;
-  gap: 2rem;
-  font-weight: 600;
-  font-size: 1.05rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
-.navLink {
-  color: var(--preto);
-  text-decoration: none;
-  transition: color 0.3s ease;
-}
-
-.navLink:hover {
-  color: var(--azul-suave);
-  text-decoration: underline;
 }
 
 /* ===== Card Principal ===== */
 .card {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr; /* padrão mobile */
   gap: 2rem;
-  max-width: 800px;
+  max-width: 1000px;
   width: 100%;
   background: #faf7f2;
   border: 1px solid var(--cinza-borda);
   border-radius: 1rem;
   padding: 2.5rem;
-  box-shadow: 0 3px 12px #ede9df;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
   margin-top: 2rem;
 }
 
 @media (min-width: 768px) {
   .card {
-    flex-direction: row;
+    grid-template-columns: 220px 1fr; /* Foto + conteúdo */
     align-items: center;
+    padding: 3rem;
   }
 }
 
@@ -85,8 +50,8 @@
   border-radius: 50%;
   border: 4px solid var(--cinza-borda);
   background: white;
-  box-shadow: 0 4px 10px #d8d2be;
-  flex-shrink: 0;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  justify-self: center; /* Centraliza em mobile */
 }
 
 .textContainer {
@@ -94,28 +59,35 @@
   color: var(--preto);
 }
 
+/* ===== Nome e Títulos ===== */
 .name {
-  font-size: 2.2rem;
+  font-size: clamp(2rem, 2.5vw, 2.6rem); /* Responsivo */
   font-weight: 700;
   color: var(--azul-suave);
-  margin-bottom: 1rem;
+  margin-bottom: 1.2rem;
   letter-spacing: 0.5px;
+  line-height: 1.2;
 }
 
+/* ===== Texto ===== */
 .paragraph {
   font-size: 1.1rem;
-  line-height: 1.75;
+  line-height: 1.7;
   color: var(--preto);
   opacity: 0.9;
-  margin-bottom: 1rem;
+  margin-bottom: 1.2rem;
+  max-width: 90ch;
 }
 
+/* ===== Citação ===== */
 .italicQuote {
   font-style: italic;
   color: var(--azul-suave);
-  font-size: 1.05rem;
+  font-size: 1.1rem;
   border-left: 4px solid var(--azul-suave);
-  padding-left: 1rem;
+  padding: 1rem 1.2rem;
   background: #f1efe8;
-  border-radius: 0.35rem;
+  border-radius: 0.5rem;
+  margin-top: 1.5rem;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
 }

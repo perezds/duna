@@ -8,6 +8,7 @@ import conto3 from '../images/conto3.jpg';
 import conto4 from '../images/conto4.jfif';
 import Navbar from '../components/Navbar'; 
 
+// ===== Lista de obras principais =====
 const livros = [
   {
     id: 1,
@@ -19,31 +20,37 @@ const livros = [
     id: 2,
     titulo: "A matter of traces",
     capa: conto2,
-    resumo: "'A Matter of Traces' é um conto de ficção científica do escritor americano Frank Herbert, apareceu pela primeira vez na revista Fantastic Universe em novembro de 1958 e mais tarde na coleção de contos de Herbert de 1985 Eye. ",
+    resumo: "'A Matter of Traces' é um conto de ficção científica do escritor americano Frank Herbert, apareceu pela primeira vez na revista Fantastic Universe em novembro de 1958 e mais tarde na coleção de contos de Herbert de 1985 Eye.",
   },
   {
     id: 3,
     titulo: "Medea: Harlan's World",
     capa: conto3,
-    resumo: "Medea: Harlan's World é uma coletânea de contos de ficção científica de 1985, de diferentes autores, [ 1 ] todos ambientados na mesma lua fictícia. Foi um experimento de construção colaborativa de mundos de ficção científica, com contribuições de Hal Clement , Frank Herbert e outros.",
+    resumo: "Medea: Harlan's World é uma coletânea de contos de ficção científica de 1985, de diferentes autores, todos ambientados na mesma lua fictícia. Foi um experimento de construção colaborativa de mundos de ficção científica, com contribuições de Hal Clement, Frank Herbert e outros.",
   },
   {
     id: 4,
     titulo: "The Tactful Saboteur",
     capa: conto4,
-    resumo: "'The Tactful Saboteur'é uma novela de ficção científica do escritor americano Frank Herbert, que apareceu pela primeira vez na revista Galaxy Science Fiction em outubro de 1964. É a segunda história do universo ConSentiency de Herbert, sendo a primeira 'A Matter of Traces.'",
+    resumo: "'The Tactful Saboteur' é uma novela de ficção científica do escritor americano Frank Herbert, que apareceu pela primeira vez na revista Galaxy Science Fiction em outubro de 1964. É a segunda história do universo ConSentiency de Herbert, sendo a primeira 'A Matter of Traces.'",
   },
 ];
 
 export default function Autor() {
   const [livroAtivo, setLivroAtivo] = useState(null);
 
+  // abre modal
   const abrirModal = (livro) => setLivroAtivo(livro);
+
+  // fecha modal
   const fecharModal = () => setLivroAtivo(null);
 
   return (
     <div className={styles.container}>
+      {/* Navbar fixa */}
       <Navbar />
+
+      {/* Cabeçalho com imagem e descrição do autor */}
       <motion.header
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -61,6 +68,7 @@ export default function Autor() {
         </div>
       </motion.header>
 
+      {/* Biografia */}
       <motion.section
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -77,19 +85,28 @@ export default function Autor() {
         </p>
       </motion.section>
 
+      {/* Lista de obras principais */}
       <section className={styles.livros}>
         <h2>Obras Principais</h2>
         <div className={styles.cardGrid}>
           {livros.map((livro) => (
-            <motion.div
+            <motion.article
               key={livro.id}
               className={styles.card}
               whileHover={{ scale: 1.05 }}
               onClick={() => abrirModal(livro)}
             >
-              <img src={livro.capa} alt={livro.titulo} className={styles.cardImg} />
-              <h3>{livro.titulo}</h3>
-            </motion.div>
+              <figure>
+                <img 
+                  src={livro.capa} 
+                  alt={`Capa do livro ${livro.titulo}`} 
+                  className={styles.cardImg} 
+                />
+                <figcaption>
+                  <h3>{livro.titulo}</h3>
+                </figcaption>
+              </figure>
+            </motion.article>
           ))}
         </div>
       </section>
@@ -97,12 +114,14 @@ export default function Autor() {
       {/* Modal */}
       <AnimatePresence>
         {livroAtivo && (
-          <motion.div
+          <motion.aside
             className={styles.modalBackdrop}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={fecharModal}
+            aria-labelledby="modal-title"
+            aria-describedby="modal-desc"
           >
             <motion.div
               className={styles.modal}
@@ -112,12 +131,16 @@ export default function Autor() {
               transition={{ duration: 0.4 }}
               onClick={(e) => e.stopPropagation()}
             >
-              <img src={livroAtivo.capa} alt={livroAtivo.titulo} className={styles.modalImg} />
-              <h2>{livroAtivo.titulo}</h2>
-              <p>{livroAtivo.resumo}</p>
+              <img 
+                src={livroAtivo.capa} 
+                alt={`Capa do livro ${livroAtivo.titulo}`} 
+                className={styles.modalImg} 
+              />
+              <h2 id="modal-title">{livroAtivo.titulo}</h2>
+              <p id="modal-desc">{livroAtivo.resumo}</p>
               <button onClick={fecharModal}>Fechar</button>
             </motion.div>
-          </motion.div>
+          </motion.aside>
         )}
       </AnimatePresence>
     </div>

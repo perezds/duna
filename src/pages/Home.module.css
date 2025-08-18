@@ -1,9 +1,22 @@
-.container {
-  padding: 20px;
+
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden; 
+  width: 100%;
+  box-sizing: border-box;
+  background-color:  #f7f3ea;
 }
 
+.container {
+  padding: 20px;
+  margin: 0 auto; 
+  box-sizing: border-box;
+}
+
+/* Hero (banner inicial) */
 .hero {
-  background: linear-gradient(to right, #1c1c1c, #2d2d2d);
+  background: #3b63a2;
   color: white;
   padding: 60px 40px;
   border-radius: 20px;
@@ -39,16 +52,23 @@
   color: #210F37;
 }
 
+/* Seções */
 .sectionTitle {
   font-size: 2rem;
   margin-bottom: 20px;
+  text-align: center;
 }
 
+/* Carrossel de livros */
 .bookCarousel {
   display: flex;
+  justify-content: center; 
   gap: 20px;
-  overflow-x: auto;
-  padding-bottom: 10px;
+  flex-wrap: wrap; 
+  padding: 0 10px 10px 10px; 
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0 auto;
 }
 
 .bookCard {
@@ -56,6 +76,11 @@
   width: 160px;
   cursor: pointer;
   text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.bookCard:hover {
+  transform: translateY(-5px);
 }
 
 .bookThumb {
@@ -63,6 +88,7 @@
   border-radius: 12px;
   height: 220px;
   object-fit: cover;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
 }
 
 .bookTitle {
@@ -70,6 +96,7 @@
   font-weight: bold;
 }
 
+/* Modal */
 .overlay {
   position: fixed;
   top: 0; left: 0;
@@ -115,6 +142,7 @@
   cursor: pointer;
 }
 
+/* Por que ler */
 .whyRead {
   margin-top: 50px;
   text-align: center;
@@ -133,49 +161,119 @@
 }
 
 .quizSection {
-  margin-top: 60px;
-  padding: 40px;
-  background-color: #f6f6f6;
-  border-radius: 20px;
+  color: #fff;
+  margin-top: 50px;
+  padding: 25px;
+  background: #3b63a2;
+  border-radius: 18px;
   text-align: center;
+  max-width: 800px; 
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
 }
 
+.quizSection h2 {
+  font-size: 1.6rem;
+  margin-bottom: 20px;
+  color: #ffffff;
+}
+
+/* Organiza perguntas em grid (*/
 .quizContainer {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  margin: 30px 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin: 20px 0;
 }
 
+/* Caixinha de pergunta */
 .quizPergunta {
-  background: white;
-  padding: 20px;
-  border-radius: 12px;
+  background: #fff;
+  padding: 15px 18px;
+  border-radius: 14px;
   text-align: left;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
+.quizPergunta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+}
+
+.quizPergunta p {
+  margin: 0 0 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #444;
+}
+
+/* Opções */
 .radioGroup {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-top: 10px;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: #333;
 }
 
+/* Resultado */
 .quizResultado {
-  margin-top: 30px;
+  margin-top: 25px;
   background: #fff;
-  padding: 20px;
-  border-radius: 12px;
+  padding: 18px;
+  border-radius: 14px;
   max-width: 500px;
   margin-left: auto;
   margin-right: auto;
-  font-weight: bold;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  color: #2d2d2d;
 }
 
+/* ============================
+   Responsividade quiz
+   ============================ */
+@media (max-width: 768px) {
+  .quizContainer {
+    grid-template-columns: 1fr; 
+  }
+
+  .quizSection {
+    padding: 20px;
+  }
+
+  .quizPergunta {
+    padding: 14px;
+  }
+}
+
+/* Footer */
 .footer {
   margin-top: 60px;
   text-align: center;
   font-size: 0.9rem;
   opacity: 0.7;
+}
+
+/* ============================
+   Responsividade
+   ============================ */
+@media (max-width: 768px) {
+  .heroTitle {
+    font-size: 2rem;
+  }
+
+  .heroSubtitle {
+    font-size: 1rem;
+  }
+
+  .bookCard {
+    width: 130px;
+  }
+
+  .quizSection {
+    padding: 20px;
+  }
 }

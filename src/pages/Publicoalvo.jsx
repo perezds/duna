@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import styles from './Publicoalvo.module.css';
-import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 
 export default function PublicoAlvo() {
@@ -42,58 +41,74 @@ export default function PublicoAlvo() {
   };
 
   return (
-    <div className={styles.container}>
+    <main className={styles.container}>
       <Navbar />
-      <div className={styles.card}>
-        <h1 className={styles.title}>Para quem é <em>Duna</em>?</h1>
-        <p className={styles.paragraph}>
-          Estudantes curiosos por política, filosofia e ficção científica encontrarão em <em>Duna</em> um universo rico onde cada grão de areia conta uma história.
-        </p>
-        <p className={styles.paragraph}>
-          Pensadores inquietos que gostam de refletir sobre poder, religião e ecologia vão mergulhar nas entrelinhas como se fosse a própria <em>Especiaria</em>.
-        </p>
-        <p className={styles.paragraph}>
-          Gamers, nerds, cinéfilos e qualquer um que ama universos densos e bem construídos — tipo fãs de <em>Star Wars</em>, <em>The Witcher</em> e <em>Blade Runner</em> — vão se sentir em casa.
-        </p>
-        <p className={styles.paragraph}>
-          Até professores e intelectuais que curtem uma literatura densa, cheia de camadas simbólicas, vão olhar pra esse livro e dizer: “Isso aqui é arte.”
-        </p>
-        <blockquote className={styles.blockquote}>
-          "Ler Duna é como atravessar o deserto: exige atenção, coragem e sede por sabedoria."
-        </blockquote>
+      <article className={styles.card}>
+        <h1 className={styles.title}>
+          Para quem é <em>Duna</em>?
+        </h1>
+
+        <section className={styles.paragraphs}>
+          <p>
+            Estudantes curiosos por política, filosofia e ficção científica encontrarão em <em>Duna</em> um universo rico onde cada grão de areia conta uma história.
+          </p>
+          <p>
+            Pensadores inquietos que gostam de refletir sobre poder, religião e ecologia vão mergulhar nas entrelinhas como se fosse a própria <em>Especiaria</em>.
+          </p>
+          <p>
+            Gamers, nerds, cinéfilos e qualquer um que ama universos densos e bem construídos — tipo fãs de <em>Star Wars</em>, <em>The Witcher</em> e <em>Blade Runner</em> — vão se sentir em casa.
+          </p>
+          <p>
+            Até professores e intelectuais que curtem uma literatura densa, cheia de camadas simbólicas, vão olhar pra esse livro e dizer: “Isso aqui é arte.”
+          </p>
+        </section>
+
+        <figure className={styles.quoteWrapper}>
+          <blockquote className={styles.blockquote}>
+            "Ler Duna é como atravessar o deserto: exige atenção, coragem e sede por sabedoria."
+          </blockquote>
+          <figcaption className={styles.caption}>— Fã anônimo de Arrakis</figcaption>
+        </figure>
 
         {/* Quiz Interativo */}
-        <section className={styles.quiz}>
+        <section className={styles.quiz} aria-label="Quiz sobre Duna">
           <h2 className={styles.quizTitle}>Será que Duna é pra você?</h2>
           {!showResult ? (
             <div className={styles.quizCard}>
-              <p className={styles.quizQuestion}>{questions[quizStep].question}</p>
-              <div className={styles.quizOptions}>
-                {questions[quizStep].options.map((opt, idx) => (
-                  <button
-                    key={idx}
-                    className={styles.quizButton}
-                    onClick={() => handleOptionClick(questions[quizStep].scores[idx])}
-                  >
-                    {opt}
-                  </button>
-                ))}
-              </div>
+              <fieldset>
+                <legend className={styles.quizQuestion}>
+                  {questions[quizStep].question}
+                </legend>
+                <div className={styles.quizOptions}>
+                  {questions[quizStep].options.map((opt, idx) => (
+                    <button
+                      key={idx}
+                      className={styles.quizButton}
+                      onClick={() => handleOptionClick(questions[quizStep].scores[idx])}
+                    >
+                      {opt}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
             </div>
           ) : (
-            <div className={styles.quizResult}>
-              <p>{getResultText()}</p>
-              <button className={styles.resetButton} onClick={() => {
-                setQuizStep(0);
-                setScore(0);
-                setShowResult(false);
-              }}>
+            <div className={styles.quizResult} aria-live="polite">
+              <p className={styles.resultText}>{getResultText()}</p>
+              <button
+                className={styles.resetButton}
+                onClick={() => {
+                  setQuizStep(0);
+                  setScore(0);
+                  setShowResult(false);
+                }}
+              >
                 Refazer Quiz
               </button>
             </div>
           )}
         </section>
-      </div>
-    </div>
+      </article>
+    </main>
   );
 }

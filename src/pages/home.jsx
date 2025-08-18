@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import styles from './Home.module.css';
 import Navbar from '../components/Navbar';
 
+// ===== Imagens dos Livros =====
 import duna1 from '../images/duna1.jpg';
 import duna2 from '../images/duna2.jpg';
 import duna3 from '../images/duna3.jpg';
@@ -10,13 +11,15 @@ import duna4 from '../images/duna4.jpg';
 import duna5 from '../images/duna5.jpg';
 import duna6 from '../images/duna6.jpg';
 
+// ===== Imagens dos Personagens =====
 import paul from '../images/paul.webp';
 import jessica from '../images/jessica.jpg';
 import leto from '../images/leto.webp';
 import chani from '../images/chani.jfif';
-// Você pode adicionar mais imagens como: duncan, gurney, stilgar, etc.
 
+//  Componente Principal
 export default function Home() {
+  // ===== Dados dos Livros =====
   const livros = [
     { title: 'Duna (Livro 1)', desc: 'Uma mistura épica de aventura, ecologia e política...', img: duna1 },
     { title: 'Messias de Duna (Livro 2)', desc: 'Muad’Dib expande seu império com seu exército fremen...', img: duna2 },
@@ -26,14 +29,15 @@ export default function Home() {
     { title: 'As Herdeiras de Duna (Livro 6)', desc: 'As Bene Gesserit enfrentam uma nova ameaça mortal...', img: duna6 },
   ];
 
+  // ===== Dados dos Personagens (futuro uso) =====
   const personagens = [
     { nome: 'Paul Atreides', imagem: paul },
     { nome: 'Lady Jessica', imagem: jessica },
     { nome: 'Duque Leto', imagem: leto },
     { nome: 'Chani', imagem: chani },
-    // Adicione mais personagens com imagem
   ];
 
+  // ===== Quiz =====
   const perguntas = [
     'Você gosta de personagens estratégicos e visionários?',
     'Você se interessa por temas como política, ecologia e religião?',
@@ -48,10 +52,12 @@ export default function Home() {
     'Hmm... talvez não seja sua praia, mas tente mesmo assim!',
   ];
 
+  // ===== Estados =====
   const [selectedLivro, setSelectedLivro] = useState(null);
   const [respostaQuiz, setRespostaQuiz] = useState('');
   const [respostasUsuario, setRespostasUsuario] = useState(Array(perguntas.length).fill(null));
 
+  // ===== Handlers =====
   const handleResposta = (index, valor) => {
     const novasRespostas = [...respostasUsuario];
     novasRespostas[index] = valor;
@@ -71,7 +77,11 @@ export default function Home() {
   return (
     <div style={{ display: 'flex' }}>
       <Navbar />
-      <div className={styles.container} style={{ marginLeft: '80px', width: '100%' }}>
+
+      {/* Container Principal */}
+      <main className={styles.container} style={{ marginLeft: '80px', width: '100%' }}>
+        
+        {/* Hero / Chamada inicial */}
         <section className={styles.hero}>
           <div className={styles.heroContent}>
             <h1 className={styles.heroTitle}>Bem-vindo ao Universo de Duna</h1>
@@ -82,33 +92,36 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Carrossel de Livros */}
         <section className={styles.carouselSection}>
           <h2 className={styles.sectionTitle}>Explore os Livros</h2>
           <div className={styles.bookCarousel}>
             {livros.map((livro, index) => (
-              <div
+              <article
                 key={index}
                 className={styles.bookCard}
                 onClick={() => setSelectedLivro(livro)}
               >
                 <img src={livro.img} alt={livro.title} className={styles.bookThumb} />
                 <p className={styles.bookTitle}>{livro.title}</p>
-              </div>
+              </article>
             ))}
           </div>
         </section>
 
+        {/* Modal do Livro */}
         {selectedLivro && (
           <div className={styles.overlay} onClick={() => setSelectedLivro(null)}>
-            <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
+            <dialog open className={styles.modal} onClick={(e) => e.stopPropagation()}>
               <button className={styles.closeButton} onClick={() => setSelectedLivro(null)}>×</button>
               <img src={selectedLivro.img} alt={selectedLivro.title} className={styles.modalImage} />
               <h3 className={styles.modalTitle}>{selectedLivro.title}</h3>
               <p className={styles.modalDesc}>{selectedLivro.desc}</p>
-            </div>
+            </dialog>
           </div>
         )}
 
+        {/* Por que ler */}
         <section className={styles.whyRead}>
           <h2 className={styles.whyReadTitle}>Por que ler Duna?</h2>
           <p className={styles.whyReadText}>
@@ -153,13 +166,14 @@ export default function Home() {
           )}
         </section>
 
+        {/* Footer */}
         <footer className={styles.footer}>
           <p>
             &copy; 2025 | Inspirado por Frank Herbert | <Link to="/leo">Leo</Link> |{' '}
             <Link to="/autor">Autor</Link> | <Link to="/publico-alvo">Público</Link>
           </p>
         </footer>
-      </div>
+      </main>
     </div>
   );
 }
